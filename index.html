@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youchan Yim</title>
+<meta name="description" content="Youchan Yim, Assistant Professor, University of Tsukuba. Haptics, soft robotics, VR, and affective touch for pain relief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f1ea;
+    --card: #fbfaf6;
+    --text: #111111;
+    --text-muted: #5a5a58;
+    --border: rgba(17, 17, 17, 0.12);
+    --border-soft: rgba(17, 17, 17, 0.06);
+    --chip-bg: #f4f1ea;
+    --award: #8a5a1c;
+    --award-bg: #f3e7cf;
+  }
+
+  body {
+    font-family: "Instrument Sans", "Zen Kaku Gothic New", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="jp"] .hero-bio { font-family: "Instrument Sans", "Zen Kaku Gothic New", sans-serif; }
+  html[data-lang="kr"] .hero-bio { font-family: "Instrument Sans", "Noto Sans KR", sans-serif; }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 1px 3px rgba(17, 17, 17, 0.05), 0 8px 24px rgba(17, 17, 17, 0.05);
+    margin-bottom: 20px;
+  }
+
+  /* hero */
+  .hero { padding: 48px 52px; display: flex; gap: 48px; align-items: flex-start; }
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-name { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+  .hero-affiliation { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-bottom: 22px; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .hero-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 500; text-decoration: none;
+    color: var(--text-muted); border: 1px solid var(--border); background: var(--chip-bg);
+    transition: all 0.18s ease;
+  }
+  .hero-link:hover { color: var(--text); border-color: var(--text); }
+  .lang { display: flex; gap: 4px; margin-bottom: 12px; }
+  .lang button {
+    font: inherit; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+    padding: 2px 10px; border-radius: 20px; cursor: pointer;
+    color: var(--text-muted); background: transparent; border: 1px solid var(--border);
+  }
+  .lang button[aria-pressed="true"] { color: var(--card); background: var(--text); border-color: var(--text); }
+  .hero-bio p { font-size: 0.93rem; line-height: 1.8; color: #2b2b2a; margin-bottom: 10px; }
+  .hero-bio p:last-child { margin-bottom: 0; }
+  .hero-bio a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+  .hero-bio strong { font-weight: 600; color: var(--text); }
+  .hero-bio a:hover { text-decoration-color: var(--text); }
+  .email { margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); }
+
+  .profile-image img {
+    width: 140px; height: 140px; border-radius: 50%; object-fit: cover; display: block;
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.14); border: 3px solid #fff;
+  }
+
+  /* sections */
+  .section { padding: 40px 52px; }
+  .section-title {
+    font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+    margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title i { color: var(--text-muted); font-size: 0.95rem; }
+
+  .year-group { margin-bottom: 8px; }
+  .year-label {
+    font-size: 0.72rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em;
+    margin-bottom: 4px; display: flex; align-items: center; gap: 10px;
+  }
+  .year-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .pub-card { padding: 14px 0; border-bottom: 1px solid var(--border-soft); }
+  .year-group .pub-card:last-child { border-bottom: none; }
+  .pub-title { font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; line-height: 1.5; }
+  .pub-authors { font-size: 0.81rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.65; }
+  .pub-authors ins { text-decoration: none; color: var(--text); font-weight: 600; }
+  .pub-venue { font-size: 0.81rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.7; }
+  .pub-venue .pub-type { margin-right: 6px; }
+  .pub-venue .badge { margin-left: 6px; }
+  .pub-venue-name { font-style: italic; }
+  .pub-type { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; padding: 1px 8px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-muted); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; color: var(--award); background: var(--award-bg); border: 1px solid rgba(138, 90, 28, 0.3); }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pub-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 6px;
+    font-size: 0.75rem; font-weight: 500; text-decoration: none;
+    color: var(--text); border: 1px solid var(--border); background: var(--chip-bg);
+    transition: all 0.18s ease;
+  }
+  .pub-link:hover { background: var(--text); color: var(--card); border-color: var(--text); }
+
+  .domestic { margin-top: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--chip-bg); }
+  .domestic summary {
+    list-style: none; cursor: pointer; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 600;
+  }
+  .domestic summary::-webkit-details-marker { display: none; }
+  .domestic summary > span:first-child { flex: 1; }
+  .dom-sub { font-weight: 400; color: var(--text-muted); }
+  .dom-count { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border); border-radius: 20px; padding: 0 8px; background: var(--card); }
+  .domestic summary i { font-size: 0.75rem; color: var(--text-muted); transition: transform 0.2s ease; }
+  .domestic[open] summary i { transform: rotate(180deg); }
+  .domestic-body { padding: 4px 16px 14px; border-top: 1px solid var(--border); background: var(--card); border-radius: 0 0 12px 12px; }
+
+  .timeline-item { padding: 14px 0; border-bottom: 1px solid var(--border-soft); display: flex; gap: 18px; align-items: flex-start; }
+  .timeline-item:first-child { padding-top: 0; }
+  .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .timeline-icon {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--chip-bg);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    color: var(--text-muted); font-size: 0.85rem; margin-top: 1px;
+  }
+  .timeline-content { flex: 1; min-width: 0; }
+  .timeline-org { font-size: 0.93rem; font-weight: 600; margin-bottom: 2px; }
+  .timeline-detail { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+
+  .sub-label { margin-bottom: 10px; }
+  .talk-list + .sub-label { margin-top: 24px; }
+  .talk-item { display: flex; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); }
+  .talk-item:first-child { padding-top: 0; }
+  .talk-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .talk-date {
+    font-size: 0.73rem; font-weight: 600; color: var(--text-muted); background: var(--chip-bg);
+    border: 1px solid var(--border); border-radius: 20px; padding: 2px 10px; white-space: nowrap; flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .talk-place { font-size: 0.88rem; flex: 1; line-height: 1.5; }
+
+  footer { text-align: center; font-size: 0.78rem; color: var(--text-muted); padding-top: 8px; }
+
+  @media (max-width: 640px) {
+    .container { padding: 24px 16px 48px; }
+    .hero { flex-direction: column-reverse; align-items: center; padding: 32px 24px; gap: 24px; text-align: center; }
+    .hero-links, .lang { justify-content: center; }
+    .hero-bio { text-align: left; }
+    .section { padding: 28px 22px; }
+    .hero-name { font-size: 1.75rem; }
+    .talk-item { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="card hero">
+    <div class="hero-info">
+      <h1 class="hero-name">Youchan Yim</h1>
+      <p class="hero-affiliation" data-l="en">University of Tsukuba &nbsp;·&nbsp; Assistant Professor</p>
+      <p class="hero-affiliation" data-l="jp" hidden>筑波大学 システム情報系 &nbsp;·&nbsp; 助教</p>
+      <p class="hero-affiliation" data-l="kr" hidden>츠쿠바대학 시스템정보계 &nbsp;·&nbsp; 조교수</p>
+      <div class="hero-links">
+        <a class="hero-link" href="https://scholar.google.com/citations?user=Wvh8_kUAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa fa-graduation-cap"></i> Google Scholar</a>
+        <a class="hero-link" href="https://researchmap.jp/uchanable" target="_blank" rel="noopener"><i class="fa fa-id-card"></i> researchmap</a>
+        <a class="hero-link" href="https://www.linkedin.com/in/uchanable/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a class="hero-link" href="https://www.ftl.iit.tsukuba.ac.jp/en/" target="_blank" rel="noopener"><i class="fa fa-flask"></i> FTLab</a>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="jp" aria-pressed="false">JP</button>
+        <button type="button" data-set-lang="kr" aria-pressed="false">KR</button>
+      </div>
+      <div class="hero-bio" data-l="en">
+        <p>I am an Assistant Professor at the University of Tsukuba, working with <a href="https://www.ftl.iit.tsukuba.ac.jp/en/" target="_blank" rel="noopener">Fumihide Tanaka</a> at FTLab. My research focuses on <strong>sensory intervention technologies that alleviate pain and stress</strong> through tactile, visual, and multisensory feedback. I am currently working on inflatable wearable robots, VR-based perceptual modulation, and tactile foundation models.</p>
+      </div>
+      <div class="hero-bio" data-l="jp" hidden>
+        <p>筑波大学の助教として、FTLabで<a href="https://www.ftl.iit.tsukuba.ac.jp/" target="_blank" rel="noopener">田中文英 教授</a>と共に研究しています。触覚・視覚・多感覚のフィードバックによって<strong>痛みやストレスを和らげるsensory intervention技術</strong>を研究しています。現在は、空気圧式wearable robot、VRによる知覚操作、tactile foundation modelに取り組んでいます。</p>
+      </div>
+      <div class="hero-bio" data-l="kr" hidden>
+        <p>츠쿠바대학 조교수로, FTLab에서 <a href="https://www.ftl.iit.tsukuba.ac.jp/en/" target="_blank" rel="noopener">다나카 후미히데 교수님</a>과 함께 연구하고 있습니다. 촉각·시각·다감각 피드백으로 <strong>통증과 스트레스를 완화하는 sensory intervention 기술</strong>을 연구합니다. 현재는 공압식 웨어러블 로봇, VR 기반 지각 변조, tactile foundation model을 다루고 있습니다.</p>
+      </div>
+      <p class="email"><i class="fa fa-envelope"></i>&nbsp; yim [at] ftl.iit.tsukuba.ac.jp</p>
+    </div>
+    <div class="profile-image">
+      <img src="profile_square.jpg" alt="Youchan Yim" width="140" height="140">
+    </div>
+  </div>
+
+  <!-- PUBLICATIONS -->
+  <div class="card section">
+    <h2 class="section-title"><i class="fa fa-book-open"></i> Publications</h2>
+
+    <div class="year-group">
+      <div class="year-label">2026</div>
+      <div class="pub-card">
+        <div class="pub-title">Development of a Jumping Robot for Active Touch on Human Arm Using Soft Gripper and Deep Reinforcement Learning</div>
+        <div class="pub-authors">Hiroki Ishihara, <ins>Youchan Yim</ins>, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Conference</span><span class="pub-venue-name">IEEE International Conference on Robot and Human Interactive Communication (RO-MAN 2026)</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/RO-MAN72286.2026.11714990" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">Wearable Microblower System for Affective Touch: Airflow-Based Tactile Stroking Stimulation</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins>, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Conference</span><span class="pub-venue-name">IEEE/SICE International Symposium on System Integration (SII 2026)</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/SII64115.2026.11404700" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2025</div>
+      <div class="pub-card">
+        <div class="pub-title">Development of a Haptic Device Based on CT-Optimal Touch for Pain Reduction Aiming at Integration with Virtual Reality</div>
+        <div class="pub-authors">Yudai Sano, <ins>Youchan Yim</ins>, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Poster</span><span class="pub-venue-name">IEEE/SICE International Symposium on System Integration (SII 2025)</span></div>
+        
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2024</div>
+      <div class="pub-card">
+        <div class="pub-title">The proteus effect on human pain perception through avatar muscularity and gender factors</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins>, Zongheng Xia, Yuki Kubota, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Journal</span><span class="pub-venue-name">Scientific Reports</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1038/s41598-024-61409-4" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">Integration of a Shape Memory Alloy with a Soft Pneumatic Actuator to Improve the Haptic Interaction Performance of a Soft Social Robot</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins>, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Conference</span><span class="pub-venue-name">Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '24)</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1145/3613905.3650922" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2022</div>
+      <div class="pub-card">
+        <div class="pub-title">A wearable soft robot that can alleviate the pain and fear of the wearer</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins>, Yohei Noguchi, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Journal</span><span class="pub-venue-name">Scientific Reports</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1038/s41598-022-21183-7" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2021</div>
+      <div class="pub-card">
+        <div class="pub-title">Development of an Inflatable Haptic Device for Pain Reduction by Social Touch</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins>, Fumihide Tanaka</div>
+        <div class="pub-venue"><span class="pub-type">Conference</span><span class="pub-venue-name">Companion of the 2021 ACM/IEEE International Conference on Human-Robot Interaction (HRI '21 Companion)</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1145/3434074.3447134" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">Human Pain Relief by Simultaneously Grasping and Being Grasped by an Inflatable Haptic Device</div>
+        <div class="pub-authors"><ins>Youchan Yim</ins></div>
+        <div class="pub-venue"><span class="pub-type">Conference</span><span class="pub-venue-name">Companion of the 2021 ACM/IEEE International Conference on Human-Robot Interaction (HRI '21 Companion)</span> <span class="badge"><i class="fa fa-trophy"></i> Best Student Robot Design Award</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1145/3434074.3446944" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+
+    <details class="domestic">
+      <summary><span>Domestic Conferences <span class="dom-sub">(in Japanese)</span></span><span class="dom-count">8</span><i class="fa fa-chevron-down"></i></summary>
+      <div class="domestic-body">
+    <div class="year-group">
+      <div class="year-label">2026</div>
+      <div class="pub-card">
+        <div class="pub-title">卓上移動ロボットによる CT-optimal Touch 提示システム</div>
+        <div class="pub-authors">佐野 雄大, <ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">知能メカトロニクスワークショップ2026</span></div>
+        
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">深層強化学習を用いた人の腕への飛びつきロボットの開発</div>
+        <div class="pub-authors">石原 拓樹, <ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">知能メカトロニクスワークショップ2026</span></div>
+        
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">跳躍姿勢と把持動作の深層強化学習に基づく能動的接触に向けた飛びつきロボットの開発</div>
+        <div class="pub-authors">石原 拓樹, <ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">ロボティクス・メカトロニクス講演会2026</span></div>
+        
+      </div>
+      <div class="pub-card">
+        <div class="pub-title">能動的接触に向けた飛びつきロボットの跳躍姿勢のシミュレーション</div>
+        <div class="pub-authors">石原 拓樹, <ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">HAIシンポジウム2026</span></div>
+        
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2025</div>
+      <div class="pub-card">
+        <div class="pub-title">ソフト把持機構を用いた人の腕への飛びつきロボットの開発</div>
+        <div class="pub-authors">石原 拓樹, <ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">HCGシンポジウム2025</span></div>
+        
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2023</div>
+      <div class="pub-card">
+        <div class="pub-title">自由形状の毛布型デバイスの膨らみによるユーザインタラクション</div>
+        <div class="pub-authors"><ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">ロボティクス・メカトロニクス講演会2023</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1299/jsmermd.2023.2A2-C04" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2020</div>
+      <div class="pub-card">
+        <div class="pub-title">握ると同時に握られるロボットハンドを用いた人の痛み軽減の試み</div>
+        <div class="pub-authors"><ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">人工知能学会全国大会（第34回）</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.11517/pjsai.JSAI2020.0_2F1OS1402" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+    <div class="year-group">
+      <div class="year-label">2019</div>
+      <div class="pub-card">
+        <div class="pub-title">ソーシャルタッチによる痛み軽減に向けた握り合いロボットハンドの開発</div>
+        <div class="pub-authors"><ins>イム ユチャン</ins>, 田中 文英</div>
+        <div class="pub-venue"><span class="pub-venue-name">ロボティクス・メカトロニクス講演会2019</span></div>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1299/jsmermd.2019.1P1-L08" target="_blank" rel="noopener"><i class="fa fa-link"></i> DOI</a></div>
+      </div>
+    </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="card section">
+    <h2 class="section-title"><i class="fa fa-briefcase"></i> Work Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fa fa-briefcase"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-org">University of Tsukuba</div>
+          <div class="timeline-detail">Assistant Professor (ITF, Specially Appointed) &nbsp;·&nbsp; Apr. 2025 – Present<br>Institute of Systems and Information Engineering</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fa fa-briefcase"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-org">University of Tsukuba</div>
+          <div class="timeline-detail">Part-time Researcher &nbsp;·&nbsp; Apr. 2021 – Mar. 2022<br>Institute of Systems and Information Engineering</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="card section">
+    <h2 class="section-title"><i class="fa fa-graduation-cap"></i> Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fa fa-university"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-org">University of Tsukuba</div>
+          <div class="timeline-detail">Ph.D. in Engineering &nbsp;·&nbsp; Apr. 2022 – Mar. 2025<br>Graduate School of Science and Technology, Degree Programs in Systems and Information Engineering</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fa fa-university"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-org">University of Tsukuba</div>
+          <div class="timeline-detail">M.Eng. &nbsp;·&nbsp; Apr. 2019 – Mar. 2021<br>Graduate School of Systems and Information Engineering, Department of Intelligent Interaction Technologies</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fa fa-university"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-org">University of Tsukuba</div>
+          <div class="timeline-detail">B.Eng. &nbsp;·&nbsp; Apr. 2015 – Mar. 2019<br>School of Science and Engineering, College of Engineering Systems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AWARDS & FELLOWSHIPS -->
+  <div class="card section">
+    <h2 class="section-title"><i class="fa fa-award"></i> Awards &amp; Fellowships</h2>
+    <div class="year-label sub-label">Awards</div>
+    <div class="talk-list">
+      <div class="talk-item"><span class="talk-date">2025</span><span class="talk-place">Dean's Award, University of Tsukuba</span></div>
+      <div class="talk-item"><span class="talk-date">2021</span><span class="talk-place">Best Student Robot Design Award, ACM/IEEE HRI Student Design Competition</span></div>
+    </div>
+    <div class="year-label sub-label">Fellowships &amp; Scholarships</div>
+    <div class="talk-list">
+      <div class="talk-item"><span class="talk-date">Apr. 2023 – Mar. 2025</span><span class="talk-place">JST SPRING Fellowship</span></div>
+      <div class="talk-item"><span class="talk-date">Apr. 2020 – Mar. 2021</span><span class="talk-place">Rotary Yoneyama Memorial Foundation</span></div>
+      <div class="talk-item"><span class="talk-date">Apr. 2019 – Mar. 2020</span><span class="talk-place">The Korean Scholarship Foundation</span></div>
+      <div class="talk-item"><span class="talk-date">Mar. 2014 – Mar. 2019</span><span class="talk-place">Korea-Japan Joint Government Scholarship Program</span></div>
+    </div>
+  </div>
+
+  <footer>© 2026 Youchan Yim</footer>
+</div>
+
+<script>
+  (function () {
+    var KEY = "lang";
+    function apply(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "jp" ? "ja" : lang === "kr" ? "ko" : "en";
+      document.querySelectorAll("[data-l]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-l") !== lang;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+      });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "en" || saved === "jp" || saved === "kr") apply(saved);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-set-lang");
+        apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
